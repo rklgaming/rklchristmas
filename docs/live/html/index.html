@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Yuletide</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+    <!-- Screen overlays (mischief / treats) -->
+    <div id="ov-whiteout" class="overlay"><div class="flakes"></div></div>
+    <div id="ov-frozen" class="overlay"></div>
+    <div id="ov-phantom" class="overlay"></div>
+    <div id="ov-hit" class="overlay"></div>
+    <div id="ov-heal" class="overlay"></div>
+    <div id="ov-snowhit" class="overlay"></div>
+
+    <!-- The Long Night -->
+    <div id="banner" class="hidden">
+        <div class="banner-glow"></div>
+        <div class="banner-line"><span></span><i data-icon="snowflake"></i><span></span></div>
+        <h1 id="banner-title"></h1>
+        <p id="banner-sub"></p>
+    </div>
+
+    <div id="boss" class="hidden">
+        <div class="boss-name"><i data-icon="moon"></i><span id="boss-label"></span><i data-icon="moon"></i></div>
+        <div class="boss-bar"><div class="boss-fill" id="boss-fill"></div><div class="boss-trail" id="boss-trail"></div></div>
+        <div class="boss-pct" id="boss-pct">100%</div>
+    </div>
+
+    <div id="night" class="hidden">
+        <div class="night-title"><i data-icon="moon"></i><span id="night-label"></span></div>
+        <div class="night-rows">
+            <div class="night-row"><span data-t="wave">Wave</span><b id="night-wave">-</b></div>
+            <div class="night-row"><span data-t="foes_left">Frostbitten</span><b id="night-alive">0</b></div>
+            <div class="night-row"><span data-t="time_left">Time left</span><b id="night-time">--:--</b></div>
+        </div>
+    </div>
+
+    <!-- HUD -->
+    <div id="effects"></div>
+    <div id="toasts"></div>
+    <div id="cheer-pill" class="hidden"><i data-icon="cheer"></i><b id="cheer-total">0</b><span id="cheer-label">Cheer</span><em id="cheer-delta"></em></div>
+
+    <div id="reward" class="hidden">
+        <div class="reward-card">
+            <div class="reward-rays"></div>
+            <div class="reward-icon" id="reward-icon"></div>
+            <h2 id="reward-title"></h2>
+            <p id="reward-sub"></p>
+            <div class="reward-cheer hidden" id="reward-cheer"><i data-icon="cheer"></i><b></b></div>
+            <div class="reward-items" id="reward-items"></div>
+        </div>
+    </div>
+
+    <div id="progress" class="hidden">
+        <div class="progress-ring">
+            <svg viewBox="0 0 120 120">
+                <defs>
+                    <linearGradient id="yule" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#ffe6a8"/>
+                        <stop offset="50%" stop-color="#e2414f"/>
+                        <stop offset="100%" stop-color="#58e08c"/>
+                    </linearGradient>
+                </defs>
+                <circle class="ring-bg" cx="60" cy="60" r="52"/>
+                <circle class="ring-fg" id="ring-fg" cx="60" cy="60" r="52"/>
+            </svg>
+            <div class="progress-icon" id="progress-icon"></div>
+        </div>
+        <div class="progress-label" id="progress-label"></div>
+        <div class="progress-hint"><kbd id="progress-key">X</kbd><span data-t="cancel">Cancel</span></div>
+    </div>
+
+    <div id="prompt" class="hidden">
+        <kbd id="prompt-key">E</kbd>
+        <div class="prompt-body">
+            <i id="prompt-icon"></i>
+            <span id="prompt-label"></span>
+        </div>
+        <div class="prompt-spark"></div>
+    </div>
+
+    <!-- Yule Almanac -->
+    <div id="almanac" class="panel hidden">
+        <div class="snowfall"></div>
+        <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+        <header class="panel-head">
+            <div class="head-sigil"><i data-icon="tree"></i></div>
+            <div class="head-text">
+                <h1 data-t="almanac_title">Yule Almanac</h1>
+                <p data-t="almanac_sub">Season of Frost and Starlight</p>
+            </div>
+            <div class="head-cheer"><i data-icon="cheer"></i><b id="a-cheer">0</b><span id="a-cheer-label">Cheer</span></div>
+            <button class="close" data-close><i data-icon="close"></i></button>
+        </header>
+        <div class="panel-body">
+            <nav class="tabs" id="a-tabs">
+                <button data-tab="profile" class="active"><i data-icon="crown"></i><span data-t="tab_profile">Profile</span></button>
+                <button data-tab="advent" id="a-tab-advent"><i data-icon="calendar"></i><span data-t="tab_advent">Advent</span></button>
+                <button data-tab="tree" id="a-tab-tree"><i data-icon="tree"></i><span data-t="tab_tree">Yule Tree</span></button>
+                <button data-tab="leaderboard"><i data-icon="star"></i><span data-t="tab_leaderboard">Leaderboard</span></button>
+                <button data-tab="milestones"><i data-icon="gift"></i><span data-t="tab_milestones">Milestones</span></button>
+                <button data-tab="recipes" id="a-tab-recipes"><i data-icon="mug"></i><span data-t="tab_recipes">Recipes</span></button>
+                <button data-tab="mischief"><i data-icon="snowflake"></i><span data-t="tab_mischief">Mischief</span></button>
+                <button data-tab="satchel" id="a-tab-satchel" class="hidden"><i data-icon="bag"></i><span data-t="tab_satchel">Satchel</span></button>
+            </nav>
+            <section class="tab-content" id="a-content"></section>
+        </div>
+    </div>
+
+    <!-- Yule Kitchen -->
+    <div id="kitchen" class="panel hidden">
+        <div class="snowfall"></div>
+        <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+        <header class="panel-head">
+            <div class="head-sigil warm"><i data-icon="mug"></i></div>
+            <div class="head-text">
+                <h1 data-t="kitchen_title">Yule Kitchen</h1>
+                <p data-t="kitchen_sub">Choose a recipe from the almanac</p>
+            </div>
+            <button class="close" data-close><i data-icon="close"></i></button>
+        </header>
+        <div class="panel-body kitchen-body">
+            <div class="recipe-list" id="k-list"></div>
+            <div class="recipe-detail" id="k-detail"></div>
+        </div>
+
+        <div class="stir hidden" id="stir">
+            <h2 data-t="stir_title">Stir the pot</h2>
+            <div class="stir-ring">
+                <svg viewBox="0 0 220 220">
+                    <circle class="stir-track" cx="110" cy="110" r="90"/>
+                    <path class="stir-zone" id="stir-zone" d=""/>
+                    <circle class="stir-marker" id="stir-marker" cx="110" cy="20" r="9"/>
+                </svg>
+                <div class="stir-liquid" id="stir-liquid"></div>
+                <div class="stir-count" id="stir-count">0 / 3</div>
+            </div>
+            <p class="stir-hint" data-t="stir_hint">Press SPACE when the marker is inside the glowing zone</p>
+            <div class="stir-feedback" id="stir-feedback"></div>
+        </div>
+
+        <div class="baking hidden" id="baking">
+            <div class="bake-pot">
+                <div class="steam"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            </div>
+            <h2 id="baking-label"></h2>
+        </div>
+    </div>
+
+    <!-- Carol minigame -->
+    <div id="carol" class="carol hidden">
+        <div class="carol-card">
+            <div class="carol-head">
+                <i data-icon="note"></i>
+                <div>
+                    <h2 data-t="carol_title">Sing the Carol</h2>
+                    <p id="carol-song"></p>
+                </div>
+                <div class="carol-score"><b id="carol-hits">0</b><span id="carol-total">/ 0</span></div>
+            </div>
+            <div class="carol-track" id="carol-track">
+                <div class="staff"><span></span><span></span><span></span><span></span><span></span></div>
+                <div class="carol-bell" id="carol-bell"><i data-icon="bell"></i></div>
+                <div class="carol-notes" id="carol-notes"></div>
+            </div>
+            <div class="carol-foot">
+                <p class="carol-hint"><kbd>SPACE</kbd><span data-t="carol_hint">Press SPACE as each note reaches the bell</span></p>
+                <div class="carol-feedback" id="carol-feedback"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin panel (/ytadmin) -->
+    <div id="admin" class="panel admin hidden">
+        <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+        <header class="panel-head">
+            <div class="head-sigil"><i data-icon="crown"></i></div>
+            <div class="head-text">
+                <h1>Yule Steward</h1>
+                <p>Every rule, reward and place of the season</p>
+            </div>
+            <span class="ad-chip" id="ad-season"></span>
+            <button class="close" data-close><i data-icon="close"></i></button>
+        </header>
+        <div class="panel-body">
+            <nav class="tabs" id="ad-tabs"></nav>
+            <section class="tab-content" id="ad-content"></section>
+        </div>
+        <div class="ad-toast" id="ad-toast"></div>
+    </div>
+
+    <!-- Mouse placement: what the keys do -->
+    <div id="placer" class="hidden">
+        <h3><span id="placer-title"></span><small id="placer-model"></small></h3>
+        <div class="keys">
+            <span><kbd>LMB</kbd>Place</span>
+            <span id="placer-turn"><kbd>Wheel</kbd>Turn</span>
+            <span id="placer-lift"><kbd>PgUp</kbd><kbd>PgDn</kbd>Raise / lower</span>
+            <span><kbd>Del</kbd>Remove nearest</span>
+            <span><kbd>Backspace</kbd>Done</span>
+        </div>
+        <div class="warn hidden" id="placer-warn">This model is not on the server: nothing will show.</div>
+    </div>
+
+    <textarea id="clipboard" aria-hidden="true"></textarea>
+</div>
+<script src="app.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

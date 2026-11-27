@@ -1,0 +1,7 @@
+Fonts bundled with rklmounts (html/fonts/), under the SIL Open Font License 1.1: https://openfontlicense.org
+
+Cinzel
+  Copyright 2020 The Cinzel Project Authors (https://github.com/NDISCOVER/Cinzel)
+
+Cormorant Garamond
+  Copyright 2015 The Cormorant Project Authors (https://github.com/CatharsisFonts/Cormorant)

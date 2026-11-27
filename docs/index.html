@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RKL Yuletide · Interactive Guide</title>
+<meta name="description" content="RKL Yuletide, a free Christmas event for FiveM: install it in five minutes, try the real menus in your browser, and look up every item, setting and fix.">
+<meta name="theme-color" content="#2a0a12">
+<meta property="og:title" content="RKL Yuletide · Interactive Guide">
+<meta property="og:description" content="A free Christmas event for FiveM. Try the real menus in your browser.">
+<meta property="og:image" content="img/almanac_profile.webp">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="live/html/assets/fonts/cinzel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="live/html/assets/fonts/crimson-pro.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/guide.css">
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="lights-top" aria-hidden="true"></div>
+
+<header class="topbar">
+  <button class="icon-btn nav-toggle" id="navToggle" aria-label="Open the menu" aria-expanded="false">
+    <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+  </button>
+  <a class="brand" href="#start">
+    <svg class="brand-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.6 6.9 7.4.4-5.8 4.6 2 7.1L12 16.4l-6.2 4.1 2-7.1L2 8.8l7.4-.4z"/></svg>
+    <span>RKL Yuletide</span>
+    <small id="version">v</small>
+  </a>
+  <button class="search-open" id="searchOpen" aria-label="Search the guide">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+    <span>Search the guide</span><kbd>/</kbd>
+  </button>
+  <a class="gh-link" href="https://discord.gg/sBFhxRBJvX" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm4 6.2a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6zm4 0a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6zm4 0a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6z"/></svg>
+    <span>Discord</span>
+  </a>
+</header>
+
+<nav class="sidenav" id="sidenav" aria-label="Guide sections">
+  <p class="nav-group">Start here</p>
+  <a href="#start"><i>✦</i>Welcome</a>
+  <a href="#live"><i>✦</i>Try it live</a>
+  <a href="#install"><i>✦</i>Install</a>
+  <p class="nav-group">Learn the event</p>
+  <a href="#tour"><i>✦</i>Guided tour</a>
+  <a href="#items"><i>✦</i>Items &amp; recipes</a>
+  <a href="#season"><i>✦</i>The season</a>
+  <p class="nav-group">Run your server</p>
+  <a href="#commands"><i>✦</i>Commands</a>
+  <a href="#settings"><i>✦</i>Every setting</a>
+  <a href="#howto"><i>✦</i>How do I …?</a>
+  <a href="#faq"><i>✦</i>Problems &amp; fixes</a>
+  <a href="#more"><i>✦</i>Developers</a>
+</nav>
+<div class="nav-shade" id="navShade"></div>
+
+<main id="main">
+
+<!-- ================================================================ WELCOME -->
+<section id="start" class="hero">
+  <div class="hero-text">
+    <p class="eyebrow">A free Christmas event for FiveM</p>
+    <h1>RKL <span>Yuletide</span></h1>
+    <p class="lead">Gifts hidden around the city, carols at the doors, a kitchen full of treats, one great tree the whole
+      server decorates together, an advent calendar, and a boss night at the end of it all. Every part is run from an
+      in-game admin panel, no code needed.</p>
+    <div class="hero-cta">
+      <a class="btn btn-red" href="#install">Install in 5 minutes</a>
+      <a class="btn btn-gold" href="#live">Try the real menu</a>
+      <a class="btn btn-ghost" href="https://discord.gg/sBFhxRBJvX" target="_blank" rel="noopener" title="Free on Tebex: ask for the link in our Discord">Get it free on Tebex</a>
+    </div>
+    <ul class="facts">
+      <li><b>Frameworks</b> ESX · QBCore · Qbox · none</li>
+      <li><b>Inventories</b> ox_inventory · qb-inventory · ESX · none</li>
+      <li><b>Database</b> not needed</li>
+      <li><b>Props</b> 8 Christmas props included</li>
+    </ul>
+  </div>
+  <div class="hero-art">
+    <div class="ornament-frame">
+      <img src="img/almanac_profile.webp" alt="The Yule Almanac, the player menu" width="1280" height="760">
+    </div>
+    <p class="caption">The Yule Almanac: every player's menu (F10)</p>
+  </div>
+</section>
+
+<div class="features" id="features"></div>
+
+<div class="paths">
+  <a class="path" href="#install"><b>I run the server</b><span>Install it, put the spots on your map, change anything from the admin panel.</span><em>Install →</em></a>
+  <a class="path" href="#items"><b>I'm a player</b><span>What every item does, where it comes from, and what you can cook.</span><em>Items &amp; recipes →</em></a>
+  <a class="path" href="#faq"><b>Something is wrong</b><span>The common problems and how to fix each of them.</span><em>Problems &amp; fixes →</em></a>
+</div>
+
+<!-- ================================================================ LIVE -->
+<section id="live" class="block">
+  <header class="block-head">
+    <p class="eyebrow">No server needed</p>
+    <h2>Try it live</h2>
+    <p>This is the pack's <b>real interface</b>, the same files that run in game, here with sample data. Click
+      around as much as you like: nothing is saved.</p>
+  </header>
+  <div class="tabs" id="liveTabs" role="tablist" aria-label="Live demos"></div>
+  <div class="live">
+    <aside class="live-info" id="liveInfo"></aside>
+    <div class="live-stage">
+      <div class="live-frame" id="liveFrame">
+        <iframe id="liveIframe" title="Live demo of the pack's interface" loading="lazy"></iframe>
+        <div class="live-loading" id="liveLoading">Lighting the candles …</div>
+      </div>
+      <div class="live-bar">
+        <button class="btn btn-small btn-ghost" id="liveRestart">↻ Start over</button>
+        <a class="btn btn-small btn-ghost" id="liveFull" target="_blank" rel="noopener">⤢ Open full size</a>
+        <span class="live-note">Keys (SPACE, ESC) work after you click inside the window.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ INSTALL -->
+<section id="install" class="block">
+  <header class="block-head">
+    <p class="eyebrow">About 5 minutes</p>
+    <h2>Install</h2>
+    <p>Pick your setup and the steps below change to match it. Tick each step as you go: this page remembers
+      where you are.</p>
+  </header>
+
+  <div class="setup">
+    <div class="setup-pick">
+      <span class="pick-label">Your framework</span>
+      <div class="choice" id="pickFramework" role="radiogroup" aria-label="Framework"></div>
+    </div>
+    <div class="setup-pick">
+      <span class="pick-label">Your inventory</span>
+      <div class="choice" id="pickInventory" role="radiogroup" aria-label="Inventory"></div>
+    </div>
+  </div>
+
+  <div class="progress" aria-live="polite">
+    <div class="progress-bar"><span id="installBar"></span></div>
+    <span id="installCount">0 of 5 done</span>
+    <button class="link-btn" id="installReset">Start again</button>
+  </div>
+
+  <ol class="steps" id="steps"></ol>
+
+  <div class="cards two">
+    <div class="card">
+      <h3>Updating to a new version</h3>
+      <ol>
+        <li>Stop the resource (<code>stop rklchristmas</code>) or the server.</li>
+        <li><b>Keep your <code>rklchristmas/data</code> folder.</b> It holds everything you changed in the admin panel and every spot you placed.</li>
+        <li>Replace every other file, put your <code>data</code> folder back, start it again.</li>
+      </ol>
+      <p class="muted">Player progress (Cheer, advent doors, milestones) is saved on the server itself, so it is safe either way.</p>
+    </div>
+    <div class="card">
+      <h3>After Christmas</h3>
+      <p>Nothing to do: after <b id="seasonEnd">January 6</b> the event switches itself off. Gifts, doors, kitchens, snow and
+        decorations disappear, and the menu says <i>The season is over</i>. It wakes up again on <b id="seasonStart">November 25</b>.</p>
+      <p class="muted">A fresh leaderboard next year: change <code>Config.Season.Id</code> in <code>config/config.lua</code>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ TOUR -->
+<section id="tour" class="block">
+  <header class="block-head">
+    <p class="eyebrow">Click the numbers</p>
+    <h2>Guided tour</h2>
+    <p>Every window of the event, with each part explained. Click a number on the picture, or use
+      <kbd>←</kbd> <kbd>→</kbd> to walk through them.</p>
+  </header>
+  <div class="tour-pick" id="tourPick"></div>
+  <div class="tour">
+    <figure class="shot" id="shot">
+      <div class="shot-img" id="shotImg"></div>
+      <figcaption id="shotCaption"></figcaption>
+    </figure>
+    <aside class="spot-list">
+      <div class="spot-nav">
+        <button class="icon-btn" id="spotPrev" aria-label="Previous part">‹</button>
+        <span id="spotCount"></span>
+        <button class="icon-btn" id="spotNext" aria-label="Next part">›</button>
+      </div>
+      <ol id="spotList"></ol>
+    </aside>
+  </div>
+</section>
+
+<!-- ================================================================ ITEMS -->
+<section id="items" class="block">
+  <header class="block-head">
+    <p class="eyebrow">17 items · 7 recipes</p>
+    <h2>Items &amp; recipes</h2>
+    <p>Click an item to see what it does, where to find it and what it goes into. These are the pack's starting
+      values; a server can change every one of them.</p>
+  </header>
+  <div class="toolbar">
+    <div class="chips" id="itemFilter"></div>
+    <label class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="itemSearch" type="search" placeholder="Find an item" aria-label="Find an item"></label>
+  </div>
+  <div class="items">
+    <div class="item-grid" id="itemGrid"></div>
+    <aside class="item-detail" id="itemDetail" aria-live="polite"></aside>
+  </div>
+
+  <h3 class="sub">Cooking planner</h3>
+  <p>Pick how many of each treat you want to cook at a Yule Kitchen; the shopping list adds up what you need.</p>
+  <div class="planner">
+    <div class="recipes" id="recipes"></div>
+    <aside class="shopping" id="shopping"></aside>
+  </div>
+</section>
+
+<!-- ================================================================ SEASON -->
+<section id="season" class="block">
+  <header class="block-head">
+    <p class="eyebrow" id="seasonDates">November 25 – January 6</p>
+    <h2>The season</h2>
+    <p>What players work towards. Drag the sliders and open the doors to see what each step gives.</p>
+  </header>
+
+  <div class="cards two">
+    <div class="card">
+      <h3>Milestones <span class="tag">your Cheer</span></h3>
+      <div class="slider-row">
+        <input type="range" id="cheerSlider" min="0" max="600" step="5" value="180" aria-label="Cheer">
+        <output id="cheerOut">180 Cheer</output>
+      </div>
+      <ol class="ladder" id="ladder"></ol>
+    </div>
+    <div class="card">
+      <h3>The Great Yule Tree <span class="tag">the whole server</span></h3>
+      <div class="slider-row">
+        <input type="range" id="treeSlider" min="0" max="600" step="5" value="137" aria-label="Ornaments on the tree">
+        <output id="treeOut">137 ornaments</output>
+      </div>
+      <ol class="ladder" id="stages"></ol>
+      <p class="muted" id="treeNote"></p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>The Advent Calendar <span class="tag">click a door</span></h3>
+    <div class="advent" id="advent"></div>
+    <p class="muted">One door a day from December 1. Missed a day? Past doors can still be opened (the server can turn that off).</p>
+  </div>
+
+  <div class="card night">
+    <h3>The Long Night</h3>
+    <div class="night-line" id="nightLine"></div>
+    <p id="nightText"></p>
+  </div>
+
+  <h3 class="sub">Winter Mischief</h3>
+  <p>Sing a sour carol and the villager curses you with one of these. A <b>Peppermint Ward</b> lifts them all.</p>
+  <div class="mischief" id="mischief"></div>
+</section>
+
+<!-- ================================================================ COMMANDS -->
+<section id="commands" class="block">
+  <header class="block-head">
+    <p class="eyebrow">Chat and server console</p>
+    <h2>Commands</h2>
+    <p>The admin panel does everything, but these work from the chat (admins) and the server console. Click one to
+      copy it. The names can be changed in <code>config/config.lua</code> → <code>Config.Admin.Commands</code>.</p>
+  </header>
+  <div class="cmd-grid" id="cmdGrid"></div>
+  <p class="muted" id="kinds"></p>
+</section>
+
+<!-- ================================================================ SETTINGS -->
+<section id="settings" class="block">
+  <header class="block-head">
+    <p class="eyebrow" id="settingsCount">Every setting</p>
+    <h2>Every setting</h2>
+    <p>Everything the admin panel can change, with its starting value. Change them in game with <code>/ytadmin</code>;
+      the file names are for people who prefer editing the config.</p>
+  </header>
+  <div class="toolbar">
+    <div class="chips" id="setFilter"></div>
+    <label class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="setSearch" type="search" placeholder="Search 223 settings (try: snow, boss, chance)" aria-label="Search the settings"></label>
+  </div>
+  <div id="setList"></div>
+</section>
+
+<!-- ================================================================ HOW TO -->
+<section id="howto" class="block">
+  <header class="block-head">
+    <p class="eyebrow">Step by step, nothing to code</p>
+    <h2>How do I …?</h2>
+  </header>
+  <div class="toolbar">
+    <div class="chips" id="howtoFilter"></div>
+    <label class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="howtoSearch" type="search" placeholder="What do you want to do?" aria-label="Search the how-to answers"></label>
+  </div>
+  <div class="accordion" id="howtoList"></div>
+</section>
+
+<!-- ================================================================ FAQ -->
+<section id="faq" class="block">
+  <header class="block-head">
+    <p class="eyebrow">When something is off</p>
+    <h2>Problems &amp; fixes</h2>
+  </header>
+  <div class="toolbar">
+    <label class="search-field wide"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="faqSearch" type="search" placeholder="Describe the problem (try: permission, snow, pictures)" aria-label="Search the problems"></label>
+  </div>
+  <div class="accordion" id="faqList"></div>
+</section>
+
+<!-- ================================================================ MORE -->
+<section id="more" class="block">
+  <header class="block-head">
+    <p class="eyebrow">Plain text</p>
+    <h2>Developers &amp; the full pages</h2>
+    <p>Exports, hooks, translations and saved data are in the developer page. Every page of this guide also exists as
+      plain text on GitHub.</p>
+  </header>
+  <div class="doc-links" id="docLinks"></div>
+</section>
+
+<footer class="foot">
+  <p><b>RKL Yuletide</b> is free on Tebex. Made by RKL Gaming · help in our <a href="https://discord.gg/sBFhxRBJvX" target="_blank" rel="noopener">Discord</a>.</p>
+  <p class="muted">Every number on this page is read from the pack itself (<span id="footVersion"></span>).</p>
+</footer>
+</main>
+
+<!-- search dialog -->
+<div class="search-dlg" id="searchDlg" hidden>
+  <div class="search-box" role="dialog" aria-modal="true" aria-label="Search the guide">
+    <label class="search-field wide"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="searchInput" type="search" placeholder="Search answers, settings, items, commands" autocomplete="off"></label>
+    <ul id="searchResults" role="listbox"></ul>
+    <p class="search-hint"><kbd>↑</kbd> <kbd>↓</kbd> to pick · <kbd>Enter</kbd> to open · <kbd>Esc</kbd> to close</p>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="assets/data.js"></script>
+<script src="assets/guide.js"></script>
+</body>
+</html>
